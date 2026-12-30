@@ -1,0 +1,13 @@
+import axios from "axios";
+const API=import.meta.env.VITE_API_URL||"http://127.0.0.1:8000";
+const enc=encodeURIComponent;
+export const searchLocation=q=>axios.get(`${API}/search/${enc(q)}`);
+export const getForecast=q=>axios.get(`${API}/forecast/${enc(q)}`);
+export const getPrediction=q=>axios.get(`${API}/predict/${enc(q)}`);
+export const getHourly=q=>axios.get(`${API}/hourly/${enc(q)}`);
+export const getHistory=(q,start,end)=>axios.get(`${API}/history/${enc(q)}`,{params:{start_date:start,end_date:end}});
+export const getNearby=(q,kind,radius=3000)=>axios.get(`${API}/nearby/${enc(q)}`,{params:{kind,radius}});
+export const getRent=(city,params)=>axios.get(`${API}/rent/${enc(city)}`,{params});
+export const getClimate=q=>axios.get(`${API}/climate/${enc(q)}`);
+export const getAdvice=q=>axios.get(`${API}/advice/${enc(q)}`);
+export const compareCities=(a,b,bhk,size)=>axios.get(`${API}/compare`,{params:{a,b,bhk,size}});
